@@ -1,24 +1,13 @@
 import petModel from "./models/Pet.js";
 
 export default class Pet {
+  constructor() {
+    this.model = petModel;
+  }
 
-    get = (params) =>{
-        return petModel.find(params)
-    }
-
-    getBy = (params) =>{
-        return petModel.findOne(params);
-    }
-
-    save = (doc) =>{
-        return petModel.create(doc);
-    }
-
-    update = (id,doc) =>{
-        return petModel.findByIdAndUpdate(id,{$set:doc})
-    }
-
-    delete = (id) =>{
-        return petModel.findByIdAndDelete(id);
-    }
+  get = (params) => this.model.find(params);
+  getBy = (params) => this.model.findOne(params);
+  save = (doc) => this.model.create(doc);
+  update = (id, doc) => this.model.findByIdAndUpdate(id, { $set: doc });
+  delete = (id) => this.model.findByIdAndDelete(id);
 }
