@@ -1,4 +1,7 @@
+import "dotenv/config";
 import express from "express";
+import swaggerUiExpress from "swagger-ui-express";
+import { specs } from "./config/swagger.js";
 import mongoose from "mongoose";
 import cookieParser from "cookie-parser";
 
@@ -37,6 +40,9 @@ app.use((req, res, next) => {
   req.logger.http(`${req.method} ${req.url}`);
   next();
 });
+
+// Swagger UI
+app.use("/apidocs", swaggerUiExpress.serve, swaggerUiExpress.setup(specs));
 
 // Rutas
 app.use("/api/users", usersRouter);
